@@ -12,7 +12,7 @@ RUN cd /app && go mod download \
     -ldflags '-s -w -extldflags "-static"' \
     -o /bin/npipe.exe main.go
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 ENV LANG=C.UTF-8
 
