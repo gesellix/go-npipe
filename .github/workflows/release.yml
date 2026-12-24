@@ -7,11 +7,14 @@ on:
       - released
 #      - published
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   build-publish-linux:
+    permissions:
+      contents: read
+      # publishing to GitHub Packages (ghcr.io)
+      packages: write
     name: Build and Publish Containers (Linux)
     runs-on: ubuntu-latest
     steps:
@@ -36,6 +39,12 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Login to GitHub Packages
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and Push image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -43,8 +52,14 @@ jobs:
           file: linux/Dockerfile
           platforms: linux/amd64,linux/arm64/8
           push: true
-          tags: gesellix/npipe:${{ env.RELEASE_VERSION }}-linux
+          tags: |
+            gesellix/npipe:${{ env.RELEASE_VERSION }}-linux
+            ghcr.io/gesellix/npipe:${{ env.RELEASE_VERSION }}-linux
   build-publish-windows:
+    permissions:
+      contents: read
+      # publishing to GitHub Packages (ghcr.io)
+      packages: write
     name: Build and Publish Containers (Windows)
     runs-on: windows-2022
     steps:
@@ -65,14 +80,26 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Login to GitHub Packages
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Docker Build
         run: |
-          docker build -f windows/Dockerfile -t "gesellix/npipe:${env:RELEASE_VERSION}-windows" .
+          docker build -f windows/Dockerfile -t "gesellix/npipe:${env:RELEASE_VERSION}-windows" -t "ghcr.io/gesellix/npipe:${env:RELEASE_VERSION}-windows" .
       - name: Docker Push
         run: |
           docker push "gesellix/npipe:${env:RELEASE_VERSION}-windows"
+      - name: Docker Push (GitHub Packages)
+        run: |
+          docker push "ghcr.io/gesellix/npipe:${env:RELEASE_VERSION}-windows"
 
   publish-manifest:
+    permissions:
+      # publishing to GitHub Packages (ghcr.io)
+      packages: write
     name: Publish Manifest
     runs-on: ubuntu-latest
     needs:
@@ -91,9 +118,18 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Login to GitHub Packages
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Docker Manifest
         run: |
           docker buildx imagetools create -t "gesellix/npipe:${RELEASE_VERSION}" \
             "gesellix/npipe:${RELEASE_VERSION}-linux" \
             "gesellix/npipe:${RELEASE_VERSION}-windows"
+          docker buildx imagetools create -t "ghcr.io/gesellix/npipe:${RELEASE_VERSION}" \
+            "ghcr.io/gesellix/npipe:${RELEASE_VERSION}-linux" \
+            "ghcr.io/gesellix/npipe:${RELEASE_VERSION}-windows"
 ...
