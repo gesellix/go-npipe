@@ -34,8 +34,8 @@ Since Windows Named Pipes are a Windows only concept (similar to Unix Domain Soc
 
 ### Command Line
 
-    go get -d github.com/gesellix/go-npipe
-    cd src
+    git clone https://github.com/gesellix/go-npipe.git
+    cd go-npipe/src
     CGO_ENABLED=0 GOARCH=amd64 GOOS=windows go build -o npipe.exe main.go
 
 ### Docker :whale:
