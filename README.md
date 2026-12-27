@@ -1,11 +1,10 @@
 # Windows Named Pipe Http Echo Server.
 
 > [!IMPORTANT]
-> **Deprecated, moved to [docker-client/test-images](https://github.com/docker-client/test-images/tree/main/npipe).**
+> **Deprecated, moved to [docker-client/test-images](https://github.com/docker-client/test-images).**
 > This repository receives no further updates.
 >
-> New versions are published as `ghcr.io/docker-client/npipe:<version>`, starting with `2.1.1`.
-> Older versions stay available on the Docker Hub, as `gesellix/npipe:<version>`.
+> Current images are published from there to ghcr.io. Older versions stay available on the Docker Hub, as `gesellix/npipe:<version>`.
 
 ## About
 
