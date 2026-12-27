@@ -1,5 +1,12 @@
 # Windows Named Pipe Http Echo Server.
 
+> [!IMPORTANT]
+> **Deprecated, moved to [docker-client/test-images](https://github.com/docker-client/test-images/tree/main/npipe).**
+> This repository receives no further updates.
+>
+> New versions are published as `ghcr.io/docker-client/npipe:<version>`, starting with `2.1.1`.
+> Older versions stay available on the Docker Hub, as `gesellix/npipe:<version>`.
+
 ## About
 
 This little tool creates a Windows Named Pipe and listens for HTTP requests.
@@ -28,7 +35,6 @@ Since Windows Named Pipes are a Windows only concept (similar to Unix Domain Soc
  you'll always find the most recent version of this tool on the Docker Hub, packaged as Docker image.
  The Docker image isn't expected to be run, but it serves to leverage the build _and_ distribution of this tool.
  See below for details!
- Releases are also published to GitHub Packages, as `ghcr.io/gesellix/npipe:<version>`.
 
 ## Build/Install
 
